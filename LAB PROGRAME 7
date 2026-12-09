@@ -1,0 +1,29 @@
+
+#include <stdio.h>
+// Function to check pass or fail
+int checkPass(int m1, int m2, int m3)
+{
+if (m1 >= 40 && m2 >= 40 && m3 >= 40)
+return 1; // Pass
+else
+return 0; // Fail
+}
+int main()
+{
+int m1, m2, m3;
+float avg;
+// Input marks
+printf("Enter marks in three subjects: ");
+scanf("%d %d %d", &m1, &m2, &m3);
+// Calculate average
+avg = (m1 + m2 + m3) / 3.0;
+// Display average
+printf("Average Marks = %.2f\n", avg);
+int r = checkPass(m1, m2, m3); // function call
+// Check and display result
+if (r)
+printf("Result: Passed\n");
+else
+printf("Result: Failed\n");
+return 0;
+}
