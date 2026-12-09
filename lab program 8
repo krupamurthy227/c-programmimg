@@ -1,0 +1,29 @@
+#include <stdio.h>
+// Function to swap two balances using pointers
+void swapBalances(float *a, float *b)
+{
+float temp;
+temp = *a;
+*a = *b;
+*b = temp;
+}
+int main()
+{
+float balance1, balance2;
+// Input balances
+printf("Enter balance of Account 1: ");
+scanf("%f", &balance1);
+printf("Enter balance of Account 2: ");
+scanf("%f", &balance2);
+// Display balances before swapping
+printf("\n--- Before Swapping ---\n");
+printf("Account 1 Balance = %.2f\n", balance1);
+printf("Account 2 Balance = %.2f\n", balance2);
+// Call the swap function
+swapBalances(&balance1, &balance2);
+// Display balances after swapping
+printf("\n--- After Swapping ---\n");
+printf("Account 1 Balance = %.2f\n", balance1);
+printf("Account 2 Balance = %.2f\n", balance2);
+return 0;
+}
