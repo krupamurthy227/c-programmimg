@@ -1,0 +1,40 @@
+#include <stdio.h>
+int main() {
+char first[50], last[50], full[120];
+int i = 0, j = 0, length = 0;
+// Read first name
+printf("Enter First Name: ");
+scanf("%s", first);
+// Read last name
+printf("Enter Last Name: ");
+scanf("%s", last);
+// Manual concatenation
+// full = first + " " + last
+// Copy first name to full
+while (first[i] != '\0') {
+full[length++] = first[i++];
+}
+// Add a space
+full[length++] = ' ';
+// Copy last name to full
+i = 0;
+while (last[i] != '\0') {
+full[length++] = last[i++];
+}
+// Null terminate full name
+full[length] = '\0';
+// Manual length calculation
+int count = 0;
+while (full[count] != '\0') {
+count++;
+}
+// Display result
+printf("\nFull Name: %s\n", full);
+printf("Length of Full Name: %d\n", count);
+// Check if fits within typical phone screen limit (e.g., 20 chars)
+if (count > 20)
+printf("Warning: Name too long for screen!\n");
+else
+printf("Name fits on screen.\n");
+return 0;
+}
