@@ -1,0 +1,22 @@
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+char courseDesc[200], keyword[50];
+// Input course description (with spaces)
+printf("Enter the course description: ");
+gets(courseDesc);
+// Input keyword
+printf("Enter the keyword to search: ");
+scanf("%s", keyword);
+// Search for keyword in the course description
+if (strstr(courseDesc, keyword) != NULL)
+{
+printf("Keyword '%s' found in the course description.\n", keyword);
+}
+else
+{
+printf("Keyword '%s' not found in the course description.\n", keyword);
+}
+return 0;
+}
