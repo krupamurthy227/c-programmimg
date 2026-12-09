@@ -1,0 +1,60 @@
+#include <stdio.h>
+// Function prototypes
+int inputCurrencies(float *a, float *b);
+void simulateSwap(float a, float b);
+void realSwap(float *a, float *b);
+void displayBalances(const char *label, float a, float b);
+
+// Separate function to read and validate currency inputs
+int inputCurrencies(float *a, float *b) {
+    if (a == NULL || b == NULL) return 0;
+    printf("Enter Currency A value: ");
+    if (scanf("%f", a) != 1 || *a < 0.0f) return 0;
+    printf("Enter Currency B value: ");
+    if (scanf("%f", b) != 1 || *b < 0.0f) return 0;
+    return 1;
+}
+
+// Call by VALUE: swaps local copies only (original variables stay intact)
+void simulateSwap(float a, float b) {
+    float temp = a;
+    a = b;
+    b = temp;
+    printf("\n--- Simulation Preview (Call by Value) ---\n");
+    printf("Preview Inside Function: Currency A = %.2f, Currency B = %.2f\n", a, b);
+}
+
+// Call by REFERENCE: swaps actual values at their memory addresses
+void realSwap(float *a, float *b) {
+    if (a == NULL || b == NULL) return;
+
+    float temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// Separate display helper
+void displayBalances(const char *label, float a, float b) {
+    printf("\n%s:\n", label);
+    printf("Currency A = %.2f, Currency B = %.2f\n", a, b);
+}
+
+int main(void) {
+    float currencyA, currencyB;
+    if (!inputCurrencies(&currencyA, &currencyB)) {
+        printf("Invalid input. Please enter non-negative numbers.\n");
+        return 1;
+    }
+
+    displayBalances("Original Values", currencyA, currencyB);
+
+    // 1. Simulation (Call by Value)
+    simulateSwap(currencyA, currencyB);
+    displayBalances("After Simulation (Originals Unchanged)", currencyA, currencyB);
+
+    // 2. Actual Update (Call by Reference)
+    realSwap(&currencyA, &currencyB);
+    displayBalances("After Actual Swap (Call by Reference)", currencyA, currencyB);
+
+    return 0;
+}
