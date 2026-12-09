@@ -1,0 +1,16 @@
+
+#include <stdio.h>
+#include <math.h> // for sqrt() and pow() functions
+int main() {
+float x1, y1, x2, y2, distance;
+// Input coordinates of two points
+printf("Enter coordinates of first point (x1 y1): ");
+scanf("%f %f", &x1, &y1);
+printf("Enter coordinates of second point (x2 y2): ");
+scanf("%f %f", &x2, &y2);
+// Calculate straight-line distance
+distance = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+// Display result
+printf("The straight-line distance between the points is: %.2f\n", distance);
+return 0;
+}
