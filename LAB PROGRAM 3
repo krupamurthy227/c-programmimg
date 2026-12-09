@@ -1,0 +1,57 @@
+#include <stdio.h>
+int main() {
+int PAN_Number = 12345;
+int AADHAR_Number = 67890;
+int APAAR_Id = 54321;
+int Driving_License = 98765;
+int Passport = 11223;
+int input_id;
+int choice;
+printf("---------- KYC Verification System ----------\n");
+printf("Select the type of ID you want to verify:\n");
+printf("1. PAN Number\n");
+printf("2. AADHAR Number\n");
+printf("3. APAAR Id\n");
+printf("4. Driving License\n");
+printf("5. Passport\n");
+printf("---------------------------------------------\n");
+printf("Enter your choice (1-5): ");
+scanf("%d", &choice);
+printf("Enter your Unique Identification Number (integer): ");
+scanf("%d", &input_id);
+switch(choice) {
+case 1:
+if (input_id == PAN_Number)
+printf(" Verified: PAN Number matches our KYC records.\n");
+else
+printf("Not Verified: PAN Number not found in KYC records.\n");
+break;
+case 2:
+if (input_id == AADHAR_Number)
+printf("Verified: AADHAR Number matches our KYC records.\n");
+else
+printf(" Not Verified: AADHAR Number not found in KYC records.\n");
+break;
+case 3:
+if (input_id == APAAR_Id)
+printf(" Verified: APAAR Id matches our KYC records.\n");
+else
+printf(" Not Verified: APAAR Id not found in KYC records.\n");
+break;
+case 4:
+if (input_id == Driving_License)
+printf(" Verified: Driving License matches our KYC records.\n");
+else
+printf(" Not Verified: Driving License not found in KYC records.\n");
+break;
+case 5:
+if (input_id == Passport)
+printf(" Verified: Passport matches our KYC records.\n");
+else
+printf("Not Verified: Passport not found in KYC records.\n");
+break;
+default:
+printf(" Invalid choice! Please select a valid ID type (1–5).\n");
+}
+return 0;
+}
