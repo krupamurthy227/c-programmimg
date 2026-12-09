@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <string.h>
+
+typedef struct NAME{
+    char first_name[20];
+    char mid_name[20];
+    char last_name[20];
+} NAME;
+
+typedef struct DATE {
+    int dd;
+    int mm;
+    int yy;
+} DATE;
+
+typedef struct Student {
+    NAME name;
+    char course[20];
+    DATE DOB;
+    float fees;
+}Student;
+
+int main() {
+    Student stud1;
+
+    strcpy(stud1.name.first_name, "ABCZ");
+    strcpy(stud1.name.mid_name, "L");
+    strcpy(stud1.name.last_name, "M");
+    strcpy(stud1.course, "BE");
+
+    stud1.DOB.dd = 15;
+    stud1.DOB.mm = 10;
+    stud1.DOB.yy = 2006;
+    stud1.fees = 120000;
+
+    printf("Name: %s %s %s\n",stud1.name.first_name,stud1.name.mid_name,stud1.name.last_name);
+
+    printf("Course: %s\n", stud1.course);
+
+    printf("DOB: %02d %02d %d\n",stud1.DOB.dd,stud1.DOB.mm,stud1.DOB.yy);
+
+    printf("Fees: %.2f\n", stud1.fees);
+
+    return 0;
+}
